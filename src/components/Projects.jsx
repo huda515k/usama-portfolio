@@ -1,5 +1,6 @@
 import SectionHead from './SectionHead.jsx'
 import { projects, clients, profile } from '../data/profile.js'
+import EmailLink from './EmailLink.jsx'
 
 /*
   Projects as case-study cards (layout inspired by Abdullah's portfolio):
@@ -12,7 +13,8 @@ import { projects, clients, profile } from '../data/profile.js'
     on top of the previous one like a deck. Pure CSS, no scroll listeners.
   - Hover: the screenshot slowly zooms and the card border picks up the
     project's accent colour (--c).
-  - Client work below uses the real covers in a 3-column grid.
+  - Client work below: a 3-column grid; each cell opens the client's live site in a new tab.
+  - Buttons: email (with copy fallback, see EmailLink.jsx) and "Book a call" (Google Calendar).
 */
 export default function Projects() {
   return (
@@ -39,11 +41,11 @@ export default function Projects() {
                 {p.stack.map((s) => <span key={s}>{s}</span>)}
               </div>
               <div className="case-actions">
-                <a
-                  className="btn btn-light"
-                  href={`mailto:${profile.email}?subject=${encodeURIComponent(`About ${p.name}`)}`}
-                >
+                <EmailLink className="btn btn-light" subject={`About ${p.name}`}>
                   Discuss a build like this <span aria-hidden="true">→</span>
+                </EmailLink>
+                <a className="btn btn-ghost" href={profile.bookCall} target="_blank" rel="noopener noreferrer">
+                  Book a call <span aria-hidden="true">↗</span>
                 </a>
               </div>
             </div>
@@ -63,12 +65,24 @@ export default function Projects() {
           <span>75+ projects shipped</span>
         </div>
         <div className="clients-grid">
-          {clients.map((c) => (
-            <figure className="client" key={c.name}>
-              <div className="client-img"><img src={c.image} alt={`${c.name} website`} loading="lazy" /></div>
-              <figcaption>{c.name}</figcaption>
-            </figure>
-          ))}
+          {clients.map((c) => {
+            const inner = (
+              <>
+                <div className="client-img"><img src={c.image} alt="" loading="lazy" /></div>
+                <figcaption>
+                  {c.name}
+                  <span className="client-go">{c.url ? <>Visit site <span aria-hidden="true">↗</span></> : 'Private build'}</span>
+                </figcaption>
+              </>
+            )
+            return c.url ? (
+              <a className="client is-link" key={c.name} href={c.url} target="_blank" rel="noopener noreferrer" aria-label={`${c.name}: visit the live site (opens in a new tab)`}>
+                {inner}
+              </a>
+            ) : (
+              <figure className="client" key={c.name}>{inner}</figure>
+            )
+          })}
         </div>
       </div>
     </section>

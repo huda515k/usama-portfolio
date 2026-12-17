@@ -188,7 +188,7 @@ export default function TechPlanet({ mode }) {
         const t = (i / 160) * Math.PI * 2
         pts.push(new THREE.Vector3(Math.cos(t) * ring.r, Math.sin(t) * ring.r, 0))
       }
-      const mat = new THREE.LineBasicMaterial({ color: ring.color, transparent: true, opacity: 0.55 })
+      const mat = new THREE.LineBasicMaterial({ color: ring.color, transparent: true, opacity: 0.95 })
       g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), mat))
       const moon = new THREE.Mesh(
         new THREE.SphereGeometry(0.045, 16, 16),
@@ -375,7 +375,7 @@ export default function TechPlanet({ mode }) {
       RINGS.forEach((ring, ri) => {
         const { g, mat, moon } = ringObjs[ri]
         const ringOn = ring.mode === null || ring.mode === modeRef.current
-        mat.opacity += ((ringOn ? 0.55 : 0.18) - mat.opacity) * k
+        mat.opacity += ((ringOn ? 0.95 : 0.4) - mat.opacity) * k   // orbit lines: clearly visible, the inactive mode's ring still readable
         const mt = time * ring.speed * 1.5 + ri
         moon.position.set(Math.cos(mt) * ring.r, Math.sin(mt) * ring.r, 0)
         moon.visible = ringOn
@@ -394,7 +394,7 @@ export default function TechPlanet({ mode }) {
           const depth = THREE.MathUtils.clamp((camDist + ring.r - dist) / (2 * ring.r), 0, 1)
           const on = item.modes.includes(modeRef.current)
           const s = (0.82 + depth * 0.22) * (item.tier === 1 ? 1 : 0.9) * boxScale
-          let o = (0.35 + depth * 0.65) * (on ? 1 : 0.45) * (ringOn ? 1 : 0.55)
+          let o = (0.5 + depth * 0.5) * (on ? 1 : 0.6) * (ringOn ? 1 : 0.75)
           if (behind) o = Math.min(o, 0.1)
           el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -50%) scale(${s.toFixed(3)})`
           el.style.opacity = o.toFixed(3)

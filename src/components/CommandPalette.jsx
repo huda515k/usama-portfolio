@@ -24,7 +24,12 @@ export default function CommandPalette({ open, onClose, setMode, toast }) {
     { icon: '⧉', label: 'Copy email', hint: profile.email, run: () => {
       navigator.clipboard?.writeText(profile.email).then(() => toast('Email copied to clipboard'), () => toast(profile.email))
     } },
-    { icon: '✉', label: 'Send an email', hint: 'opens your mail app', run: () => { window.location.href = `mailto:${profile.email}` } },
+    { icon: '✉', label: 'Send an email', hint: 'opens your mail app + copies the address', run: () => {
+      navigator.clipboard?.writeText(profile.email).then(() => toast('Email copied to clipboard'), () => {})
+      window.location.href = `mailto:${profile.email}`
+    } },
+    { icon: '☎', label: 'Book a call', hint: 'Google Calendar', run: () => window.open(profile.bookCall, '_blank', 'noopener') },
+    { icon: '◉', label: 'Message on WhatsApp', hint: profile.phone, run: () => window.open(profile.whatsapp, '_blank', 'noopener') },
     { icon: '↓', label: 'Download CV', hint: 'PDF', run: () => window.open(profile.cv, '_blank', 'noopener') },
     { icon: '◐', label: 'Switch focus: AI / ML', hint: 'hero', run: () => { setMode('ai'); scrollToId('top') } },
     { icon: '◑', label: 'Switch focus: Full-Stack', hint: 'hero', run: () => { setMode('fs'); scrollToId('top') } },

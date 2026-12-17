@@ -25,6 +25,13 @@ export default function App() {
     window.__toastT = setTimeout(() => setToastMsg(''), 2200)
   }, [])
 
+  // Any component can show a toast with: window.dispatchEvent(new CustomEvent('sam:toast', { detail: 'text' }))
+  useEffect(() => {
+    const onToast = (e) => toast(e.detail)
+    window.addEventListener('sam:toast', onToast)
+    return () => window.removeEventListener('sam:toast', onToast)
+  }, [toast])
+
   // ⌘K / Ctrl+K opens the palette from anywhere.
   useEffect(() => {
     const onKey = (e) => {

@@ -93,7 +93,7 @@ function ReadmePreview({ line }) {
         {show(line, 9) && <li className="pv-in">RAG, multi-agent and voice AI in production</li>}
         {show(line, 10) && <li className="pv-in">BS Computer Science, UET (scholarship)</li>}
       </ul>
-      {show(line, 12) && <a className="pv-in pv-mail" href="mailto:dev.usama.rehman@gmail.com">Contact → dev.usama.rehman@gmail.com</a>}
+      {show(line, 12) && <span className="pv-in pv-mail">Contact → dev.usama.rehman@gmail.com</span>}
     </div>
   )
 }

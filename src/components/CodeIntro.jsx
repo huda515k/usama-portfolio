@@ -6,8 +6,8 @@ import CodePreview from './CodePreview.jsx'
   VS Code window that types about.ts → projects.py → README.md, forever.
 
   The loop is a tiny state machine driven by one timer:
-    typing  → add 1-2 characters every ~30ms until the file is complete
-    holding → wait ~2.6s so people can read it
+    typing  → add ~6 characters every 20ms (a file takes ~2s) until it is complete
+    holding → wait ~3s so people can read the code and its preview
     then    → switch to the next tab and start typing again
   With `preview`, a live output pane (CodePreview) sits to the right of the code
   and builds up in step with the typing.
@@ -16,8 +16,9 @@ import CodePreview from './CodePreview.jsx'
   so it only "plays while the user stays on the page" and costs nothing otherwise.
 */
 
-const TICK = 30
-const HOLD_TICKS = Math.round(2600 / TICK)
+const TICK = 20
+const CHARS_PER_TICK = 6
+const HOLD_TICKS = Math.round(3000 / TICK)
 
 // Pre-compute where every line starts in the file (+1 per line for the newline).
 function measure(file) {
@@ -50,7 +51,7 @@ export default function CodeIntro({ preview = false }) {
       const s = state.current
       const total = metrics[s.file].total
       if (s.typed < total) {
-        s.typed = Math.min(total, s.typed + 1 + (Math.random() < 0.4 ? 1 : 0))
+        s.typed = Math.min(total, s.typed + CHARS_PER_TICK + (Math.random() < 0.4 ? 2 : 0))
         setTyped(s.typed)
       } else if (s.hold < HOLD_TICKS) {
         s.hold++
