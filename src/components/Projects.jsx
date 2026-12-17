@@ -1,6 +1,5 @@
 import SectionHead from './SectionHead.jsx'
 import { projects, clients, profile } from '../data/profile.js'
-import EmailLink from './EmailLink.jsx'
 
 /*
   Projects as case-study cards (layout inspired by Abdullah's portfolio):
@@ -14,7 +13,11 @@ import EmailLink from './EmailLink.jsx'
   - Hover: the screenshot slowly zooms and the card border picks up the
     project's accent colour (--c).
   - Client work below: a 3-column grid; each cell opens the client's live site in a new tab.
-  - Buttons: email (with copy fallback, see EmailLink.jsx) and "Book a call" (Google Calendar).
+  - Buttons: "View project" when the project has a public `url` in profile.js;
+    otherwise "Discuss a build like this", which jumps to the contact section.
+    None of the six has a public link yet (none on his old site or CV), so add
+    `url: 'https://...'` to a project in profile.js and its button switches by itself.
+    Plus "Book a call" (Google Calendar).
 */
 export default function Projects() {
   return (
@@ -41,9 +44,15 @@ export default function Projects() {
                 {p.stack.map((s) => <span key={s}>{s}</span>)}
               </div>
               <div className="case-actions">
-                <EmailLink className="btn btn-light" subject={`About ${p.name}`}>
-                  Discuss a build like this <span aria-hidden="true">→</span>
-                </EmailLink>
+                {p.url ? (
+                  <a className="btn btn-light" href={p.url} target="_blank" rel="noopener noreferrer">
+                    View project <span aria-hidden="true">↗</span>
+                  </a>
+                ) : (
+                  <a className="btn btn-light" href="#contact">
+                    Discuss a build like this <span aria-hidden="true">→</span>
+                  </a>
+                )}
                 <a className="btn btn-ghost" href={profile.bookCall} target="_blank" rel="noopener noreferrer">
                   Book a call <span aria-hidden="true">↗</span>
                 </a>

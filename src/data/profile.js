@@ -8,10 +8,8 @@ export const profile = {
   title: 'Senior Full-Stack AI/ML Engineer',
   eyebrow: 'AI/ML ENGINEER · FULL-STACK · LAHORE',
   email: 'dev.usama.rehman@gmail.com',
-  phone: '+92 304-8111212',
-  phoneHref: 'tel:+923048111212',
-  // links carried over from his previous site (usama-portfolio-pi.vercel.app)
-  whatsapp: 'https://wa.me/923048111212',
+  now: { role: 'Senior AI/ML Engineer', company: 'Virtusa', city: 'Lahore' },
+  // booking link carried over from his previous site (usama-portfolio-pi.vercel.app)
   bookCall: 'https://calendar.google.com/calendar/u/0/r/eventedit?add=dev.usama.rehman@gmail.com&text=Demo%20Meeting%20with%20Usama',
   office: 'Office 276B, Phase 4 DHA, Lahore',
   location: 'Lahore, Pakistan',
@@ -166,12 +164,12 @@ export const clientWork = ['Charity Stars', 'Challenger Mode', 'Foods Home', 'Le
 // Client builds from his previous site, with cover images.
 export const clients = [
   // url: null = no public link (his old site pointed this one at Hotel Treats by mistake)
-  { name: 'Epic Consultants', image: '/clients/epic-consultants.webp', url: null },
-  { name: 'Hotel Treats', image: '/clients/hotel-treats.webp', url: 'https://www.hoteltreats.com/en' },
-  { name: 'Challenger Mode', image: '/clients/challenger-mode.webp', url: 'https://www.challengermode.com/' },
-  { name: 'Charity Stars', image: '/clients/charity-stars.webp', url: 'https://www.charitystars.com/' },
-  { name: 'Foods Home', image: '/clients/foods-home.webp', url: 'https://foods-user-side.vercel.app/' },
-  { name: 'Lemon Tart', image: '/clients/lemon-tart.webp', url: 'https://lemontart.pk/' },
+  { name: 'Epic Consultants', kind: 'Consultancy site', image: '/clients/epic-consultants.webp', url: null },
+  { name: 'Hotel Treats', kind: 'Hotel booking', image: '/clients/hotel-treats.webp', url: 'https://www.hoteltreats.com/en' },
+  { name: 'Challenger Mode', kind: 'Esports platform', image: '/clients/challenger-mode.webp', url: 'https://www.challengermode.com/' },
+  { name: 'Charity Stars', kind: 'Charity auctions', image: '/clients/charity-stars.webp', url: 'https://www.charitystars.com/' },
+  { name: 'Foods Home', kind: 'Food ordering', image: '/clients/foods-home.webp', url: 'https://foods-user-side.vercel.app/' },
+  { name: 'Lemon Tart', kind: 'Bakery store', image: '/clients/lemon-tart.webp', url: 'https://lemontart.pk/' },
 ]
 
 // Skills marquee: three rows, each mixing two areas. Colour = dot colour.

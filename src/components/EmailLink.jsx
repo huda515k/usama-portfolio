@@ -34,3 +34,16 @@ export default function EmailLink({ subject, className, children, ...rest }) {
     </a>
   )
 }
+
+/* A plain button that copies the address. Always works, even with no mail app. */
+export function CopyEmail({ className }) {
+  const onClick = () => {
+    const say = (msg) => window.dispatchEvent(new CustomEvent('sam:toast', { detail: msg }))
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(profile.email).then(() => say(`Email copied: ${profile.email}`), () => say(profile.email))
+    } else {
+      say(profile.email)
+    }
+  }
+  return <button type="button" className={className} onClick={onClick}>Copy email</button>
+}

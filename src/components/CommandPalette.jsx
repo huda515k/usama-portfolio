@@ -29,7 +29,6 @@ export default function CommandPalette({ open, onClose, setMode, toast }) {
       window.location.href = `mailto:${profile.email}`
     } },
     { icon: '☎', label: 'Book a call', hint: 'Google Calendar', run: () => window.open(profile.bookCall, '_blank', 'noopener') },
-    { icon: '◉', label: 'Message on WhatsApp', hint: profile.phone, run: () => window.open(profile.whatsapp, '_blank', 'noopener') },
     { icon: '↓', label: 'Download CV', hint: 'PDF', run: () => window.open(profile.cv, '_blank', 'noopener') },
     { icon: '◐', label: 'Switch focus: AI / ML', hint: 'hero', run: () => { setMode('ai'); scrollToId('top') } },
     { icon: '◑', label: 'Switch focus: Full-Stack', hint: 'hero', run: () => { setMode('fs'); scrollToId('top') } },

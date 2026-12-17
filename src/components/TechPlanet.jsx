@@ -2,14 +2,14 @@ import { useEffect, useRef } from 'react'
 import * as THREE from 'three'
 
 /*
-  Centre-stage tech planet. Labels ride wide, almost edge-on orbital rings that
-  stretch across the whole hero (the "Orbit stage" layout).
+  Tech planet for the right column of the hero. Labels ride three almost-flat
+  orbital rings; the camera looks down on them slightly, so they read as ellipses.
   Drag (or arrow keys) spins the whole scene; it keeps a slow drift after.
 */
 
 const RINGS = [
   {
-    r: 1.75, tiltX: 1.5, tiltZ: -0.1, speed: 0.18, mode: null, color: '#7dd3fc',
+    r: 1.4, tiltX: 1.5, tiltZ: -0.1, speed: 0.18, mode: null, color: '#7dd3fc',
     items: [
       { name: 'Python', badge: 'py', color: '#fcd34d', modes: ['ai', 'fs'], tier: 1 },
       { name: 'JavaScript', badge: 'js', color: '#fde047', modes: ['fs'], tier: 2 },
@@ -18,7 +18,7 @@ const RINGS = [
     ],
   },
   {
-    r: 2.65, tiltX: 1.62, tiltZ: 0.08, speed: -0.12, mode: 'ai', color: '#c4b5fd',
+    r: 1.75, tiltX: 1.62, tiltZ: 0.08, speed: -0.12, mode: 'ai', color: '#c4b5fd',
     items: [
       { name: 'LangChain', badge: 'lc', color: '#c4b5fd', modes: ['ai'], tier: 1 },
       { name: 'PyTorch', badge: 'pt', color: '#fb923c', modes: ['ai'], tier: 1 },
@@ -28,7 +28,7 @@ const RINGS = [
     ],
   },
   {
-    r: 3.55, tiltX: 1.55, tiltZ: -0.04, speed: 0.08, mode: 'fs', color: '#f9a8d4',
+    r: 2.05, tiltX: 1.55, tiltZ: -0.04, speed: 0.08, mode: 'fs', color: '#f9a8d4',
     items: [
       { name: 'React', badge: 're', color: '#93c5fd', modes: ['fs'], tier: 1 },
       { name: 'Next.js', badge: 'nx', color: '#e2e8f0', modes: ['fs'], tier: 1 },
@@ -228,20 +228,20 @@ export default function TechPlanet({ mode }) {
 
     let W = 1
     let H = 1
-    // The box is wide and short: the outer orbit (+ room for its labels) sets the
-    // width we need, the planet (+ its bumps and glow) sets the height.
-    const NEED_W = 2 * 3.55 + 1.1
+    // Width needed: the outer orbit (+ a little room for its labels).
+    // Height needed: the planet (+ its bumps and glow) and the orbits' near side.
+    const NEED_W = 2 * 2.05 * 0.92   // let the outer orbit's ends run just past the column, like the design
     const NEED_H = 3.15   // planet + glow, plus the front of the outer orbit, which swings lower
     // On narrow screens (phones) fit only the inner orbits: the outer one may run off the sides,
     // otherwise the planet would shrink to a dot
-    const NEED_W_NARROW = 2 * 1.75 + 1.4
+    const NEED_W_NARROW = 2 * 1.4 + 1.2
     const fit = () => {
       W = Math.max(1, wrap.clientWidth)
       H = Math.max(1, wrap.clientHeight)
       renderer.setSize(W, H, false)
       camera.aspect = W / H
       const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))
-      const needW = camera.aspect < 1.6 ? NEED_W_NARROW : NEED_W
+      const needW = camera.aspect < 0.6 ? NEED_W_NARROW : NEED_W
       const dist = Math.max(NEED_H / (2 * tan), needW / (2 * tan * camera.aspect))
       camera.position.set(0, -0.22, dist)   // aim a bit low: the orbits' near side hangs below the planet
       camera.lookAt(0, -0.22, 0)

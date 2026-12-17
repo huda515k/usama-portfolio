@@ -1,6 +1,6 @@
 import SectionHead from './SectionHead.jsx'
 import { profile } from '../data/profile.js'
-import EmailLink from './EmailLink.jsx'
+import EmailLink, { CopyEmail } from './EmailLink.jsx'
 
 export default function Contact() {
   return (
@@ -17,14 +17,13 @@ export default function Contact() {
 
         <div className="contact-grid mono">
           <EmailLink><span className="c-pink">EMAIL</span>{profile.email}</EmailLink>
-          <a href={profile.whatsapp} target="_blank" rel="noopener noreferrer"><span className="c-pink">WHATSAPP</span>{profile.phone}</a>
           <div><span className="c-pink">OFFICE</span>{profile.office}</div>
         </div>
 
         <div className="btn-row">
           <EmailLink className="btn btn-light" subject="Project inquiry">Send a message</EmailLink>
+          <CopyEmail className="btn btn-ghost" />
           <a className="btn btn-ghost" href={profile.bookCall} target="_blank" rel="noopener noreferrer">Book a call ↗</a>
-          <a className="btn btn-ghost" href={profile.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
         </div>
       </div>
 

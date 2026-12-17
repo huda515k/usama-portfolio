@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import Nav from './components/Nav.jsx'
 import Hero from './components/Hero.jsx'
-import Stats from './components/Stats.jsx'
 import About from './components/About.jsx'
 import Projects from './components/Projects.jsx'
 import Career from './components/Career.jsx'
@@ -60,10 +59,9 @@ export default function App() {
     <div className="page">
       <Nav onOpenPalette={() => setPaletteOpen(true)} />
       <main className="container">
-        {/* .fold = first screen: hero + stats always fit together */}
+        {/* .fold = first screen: the hero (stats included) always fits it exactly */}
         <div className="fold">
           <Hero mode={mode} setMode={setMode} />
-          <Stats />
         </div>
         <About />
         <Projects />

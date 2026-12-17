@@ -819,32 +819,100 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 16px); }
 }
 
 /* =====================================================================
-   Hero · Orbit stage (no photo)
-   Planet centre stage on top, headline centred under it, the two stat
-   cards pinned to the bottom corners of the first screen.
+   Hero · Balanced (prototype D2): text + proof left, planet right
    ===================================================================== */
 .fold { position: relative; }
-.hero.hero-stage {
-  display: flex; flex-direction: column; align-items: center;
-  gap: 0;
-  padding: clamp(4px, 1svh, 12px) 0 clamp(6px, 1.2svh, 14px);
+.hero.hero-balanced {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr);
+  align-items: center;
+  gap: clamp(16px, 3vw, 48px);
+  padding: clamp(4px, 1svh, 12px) 0 clamp(6px, 1.4svh, 16px);
 }
-.stage-planet {
-  position: relative;
-  flex: 1 1 auto; min-height: 200px;
-  width: 100%;
-  margin-bottom: clamp(2px, 1svh, 12px);
+.hb-copy { container-type: inline-size; display: flex; flex-direction: column; min-width: 0; }
+.hb-copy .hero-name { flex-direction: column; align-items: flex-start; gap: 4px; margin-bottom: clamp(6px, 1.4svh, 14px); }
+.hb-copy .hero-name-sep { display: none; }
+.hb-copy .hero-title, .hb-copy .hero-serif { font-size: clamp(32px, min(10.4cqi, 6.6svh), 72px); }
+
+/* proof row: [ 7+ | 75+ ] [ client card ] */
+.hb-proof {
+  margin-top: clamp(14px, 3.2svh, 36px);
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 12px;
 }
-.stage-planet .planet { overflow: visible; }
-.stage-copy {
-  flex: none; width: 100%;
-  display: flex; flex-direction: column; align-items: center;
-  text-align: center;
-  container-type: inline-size;
+.hb-proof .stats { margin: 0; gap: 12px; }
+.hb-proof .stat { flex-direction: column; align-items: flex-start; justify-content: center; gap: 6px; }
+.hb-client {
+  display: flex; flex-direction: column; justify-content: center; gap: 3px;
+  color: inherit; text-decoration: none; position: relative;
+  transition: border-color .25s, transform .25s;
 }
-.stage-copy .hero-title, .stage-copy .hero-serif { font-size: clamp(32px, min(6.2cqi, 7.4svh), 76px); }
-.stage-copy .hero-line { margin-left: auto; margin-right: auto; max-width: 560px; }
-.stage-copy .hero-actions { justify-content: center; }
+a.hb-client:hover, a.hb-client:focus-visible { border-color: rgba(196, 181, 253, .55); transform: translateY(-2px); }
+a.hb-client:focus-visible { outline: 2px solid var(--lav); outline-offset: 3px; }
+.hb-client-head { align-self: stretch; display: flex; gap: 12px; justify-content: space-between; font: 500 10.5px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--lav); }
+.hb-client-count { color: var(--muted); letter-spacing: 0; }
+.hb-client-name { font-size: clamp(16px, 2.4svh, 20px); font-weight: 600; letter-spacing: -.01em; animation: rise .4s ease both; }
+.hb-client-kind { font-size: 13px; color: #9a9db2; }
+
+/* client names scrolling past */
+.hb-strip {
+  margin-top: clamp(8px, 1.4svh, 14px);
+  height: clamp(34px, 5svh, 44px); display: flex; align-items: center; overflow: hidden;
+  border: 1px solid var(--line); border-radius: 999px; background: #0b0c12;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.hb-strip-track { display: flex; width: max-content; animation: marquee 28s linear infinite; }
+.hb-strip:hover .hb-strip-track { animation-play-state: paused; }
+.hb-strip-track a, .hb-strip-track span:not([aria-hidden]) {
+  display: inline-flex; align-items: center; gap: 10px; padding: 0 20px;
+  font-size: 14px; font-weight: 500; color: var(--text-2); text-decoration: none; white-space: nowrap;
+}
+.hb-strip-track a::before, .hb-strip-track span:not([aria-hidden])::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--lav);
+}
+.hb-strip-track a:hover { color: var(--text); }
+
+/* right column: planet fills it; two small cards float on top */
+.hb-right { position: relative; align-self: stretch; min-height: 300px; }
+.hb-planet { position: absolute; inset: 0; }
+.hb-planet .planet { overflow: visible; }
+.hb-avail {
+  position: absolute; z-index: 6; top: 3%; left: 4%; margin: 0;
+  display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px;
+  background: rgba(13, 14, 20, .85); border: 1px solid var(--line);
+  font: 500 12px var(--mono); color: var(--teal);
+  animation: drift 9s ease-in-out infinite; pointer-events: none;
+}
+.hb-now {
+  position: absolute; z-index: 6; right: 0; bottom: 2%;
+  width: min(240px, 42%); padding: 14px 18px;
+  display: flex; flex-direction: column; gap: 3px;
+  background: rgba(13, 14, 20, .88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .45);
+  animation: drift 8s ease-in-out -3s infinite; pointer-events: none;
+}
+.hb-now-tag { display: inline-flex; align-items: center; gap: 8px; font: 500 10.5px var(--mono); letter-spacing: .18em; color: var(--teal); }
+.hb-now strong { margin-top: 6px; font-size: 15.5px; }
+.hb-now span:last-child { font-size: 13.5px; color: #9a9db2; }
+
+@media (max-width: 960px) {
+  .hero.hero-balanced { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .hb-right { order: -1; height: min(82vw, 380px); min-height: 0; }
+  .hb-planet .planet { overflow: hidden; }
+  .hb-copy { align-items: center; text-align: center; }
+  .hb-copy .hero-name { align-items: center; }
+  .hb-copy .hero-title, .hb-copy .hero-serif { font-size: clamp(32px, 10.6cqi, 64px); }
+  .hb-copy .hero-line { margin-left: auto; margin-right: auto; }
+  .hb-copy .hero-actions { justify-content: center; }
+  .hb-proof, .hb-strip { width: 100%; text-align: left; }
+}
+@media (max-width: 760px) {
+  .hb-proof { grid-template-columns: minmax(0, 1fr); }
+  .hb-now { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hb-strip-track, .hb-avail, .hb-now { animation: none; }
+}
 
 /* label badges, like the board ("py", "lc", "aws"...) */
 .planet-chip { gap: 7px; padding-left: 5px; }
@@ -855,23 +923,7 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 16px); }
 }
 .planet-chip.is-quiet b { opacity: .8; }
 
-/* wide screens: stat cards in the bottom corners, level with the buttons */
-@media (min-width: 961px) {
-  .fold .stats {
-    position: absolute; left: 0; right: 0; bottom: clamp(8px, 1.6svh, 18px);
-    display: flex; justify-content: space-between; gap: 12px;
-    pointer-events: none;
-  }
-  .fold .stat { width: min(300px, 25%); pointer-events: auto; }
-}
-
-@media (max-width: 960px) {
-  .stage-planet { flex: none; height: min(82vw, 380px); margin-bottom: 8px; }
-  .stage-planet .planet { overflow: hidden; }
-  .stage-copy .hero-title, .stage-copy .hero-serif { font-size: clamp(32px, 10.6cqi, 64px); }
-}
-
-/* his name above the headline (Orbit stage hero) */
+/* his name above the headline */
 .hero-name {
   margin: 0;
   display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
@@ -896,3 +948,6 @@ a.client { display: block; color: inherit; text-decoration: none; }
 a.client:hover .client-go, a.client:focus-visible .client-go { color: var(--lav); }
 a.client:focus-visible { outline: 2px solid var(--lav); outline-offset: 4px; border-radius: 16px; }
 .case-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* "Copy email" is a <button>, so reset the browser's button look to match the link buttons */
+button.btn { font: inherit; font-weight: 600; background: transparent; cursor: pointer; }
