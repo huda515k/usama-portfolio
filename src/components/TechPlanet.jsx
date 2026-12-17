@@ -2,13 +2,14 @@ import { useEffect, useRef } from 'react'
 import * as THREE from 'three'
 
 /*
-  Centered tech planet. Labels ride the orbital rings — not a side cloud.
+  Centre-stage tech planet. Labels ride wide, almost edge-on orbital rings that
+  stretch across the whole hero (the "Orbit stage" layout).
   Drag (or arrow keys) spins the whole scene; it keeps a slow drift after.
 */
 
 const RINGS = [
   {
-    r: 1.72, tiltX: 1.05, tiltZ: 0.32, speed: 0.18, mode: null, color: '#7dd3fc',
+    r: 1.75, tiltX: 1.5, tiltZ: -0.1, speed: 0.18, mode: null, color: '#7dd3fc',
     items: [
       { name: 'Python', badge: 'py', color: '#fcd34d', modes: ['ai', 'fs'], tier: 1 },
       { name: 'JavaScript', badge: 'js', color: '#fde047', modes: ['fs'], tier: 2 },
@@ -17,7 +18,7 @@ const RINGS = [
     ],
   },
   {
-    r: 2.12, tiltX: 1.18, tiltZ: -0.42, speed: -0.13, mode: 'ai', color: '#c4b5fd',
+    r: 2.65, tiltX: 1.62, tiltZ: 0.08, speed: -0.12, mode: 'ai', color: '#c4b5fd',
     items: [
       { name: 'LangChain', badge: 'lc', color: '#c4b5fd', modes: ['ai'], tier: 1 },
       { name: 'PyTorch', badge: 'pt', color: '#fb923c', modes: ['ai'], tier: 1 },
@@ -27,7 +28,7 @@ const RINGS = [
     ],
   },
   {
-    r: 2.52, tiltX: 0.72, tiltZ: 0.55, speed: 0.09, mode: 'fs', color: '#f9a8d4',
+    r: 3.55, tiltX: 1.55, tiltZ: -0.04, speed: 0.08, mode: 'fs', color: '#f9a8d4',
     items: [
       { name: 'React', badge: 're', color: '#93c5fd', modes: ['fs'], tier: 1 },
       { name: 'Next.js', badge: 'nx', color: '#e2e8f0', modes: ['fs'], tier: 1 },
@@ -227,17 +228,23 @@ export default function TechPlanet({ mode }) {
 
     let W = 1
     let H = 1
-    // Outer ring + a little label room — keep the planet filling the box
-    const NEED = 2 * 2.52 + 0.35
+    // The box is wide and short: the outer orbit (+ room for its labels) sets the
+    // width we need, the planet (+ its bumps and glow) sets the height.
+    const NEED_W = 2 * 3.55 + 1.1
+    const NEED_H = 3.15   // planet + glow, plus the front of the outer orbit, which swings lower
+    // On narrow screens (phones) fit only the inner orbits: the outer one may run off the sides,
+    // otherwise the planet would shrink to a dot
+    const NEED_W_NARROW = 2 * 1.75 + 1.4
     const fit = () => {
       W = Math.max(1, wrap.clientWidth)
       H = Math.max(1, wrap.clientHeight)
       renderer.setSize(W, H, false)
       camera.aspect = W / H
       const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))
-      const dist = Math.max(NEED / (2 * tan), NEED / (2 * tan * camera.aspect)) * 0.9
-      camera.position.set(0, 0.04, dist)
-      camera.lookAt(0, 0.04, 0)
+      const needW = camera.aspect < 1.6 ? NEED_W_NARROW : NEED_W
+      const dist = Math.max(NEED_H / (2 * tan), needW / (2 * tan * camera.aspect))
+      camera.position.set(0, -0.22, dist)   // aim a bit low: the orbits' near side hangs below the planet
+      camera.lookAt(0, -0.22, 0)
       camera.updateProjectionMatrix()
       if (hint) {
         hint.style.left = '50%'
@@ -251,7 +258,9 @@ export default function TechPlanet({ mode }) {
     ro.observe(wrap)
 
     let yaw = 0.35
-    let pitch = 0.12
+    // rings lie (almost) flat; looking down on them by `pitch` is what opens them into ellipses
+    const REST_PITCH = 0.27
+    let pitch = REST_PITCH
     let velY = 0
     let velP = 0
     let dragging = false
@@ -285,7 +294,7 @@ export default function TechPlanet({ mode }) {
       lastY = e.clientY
       const sens = 0.0058
       yaw += dx * sens
-      pitch = THREE.MathUtils.clamp(pitch + dy * sens * 0.7, -0.55, 0.55)
+      pitch = THREE.MathUtils.clamp(pitch + dy * sens * 0.7, 0.1, 0.42)
       velY = (dx * sens) / dtMove
       velP = (dy * sens * 0.7) / dtMove
     }
@@ -293,8 +302,8 @@ export default function TechPlanet({ mode }) {
       const step = e.shiftKey ? 0.45 : 0.25
       if (e.key === 'ArrowLeft') { yaw -= step; velY = -step * 2; e.preventDefault() }
       else if (e.key === 'ArrowRight') { yaw += step; velY = step * 2; e.preventDefault() }
-      else if (e.key === 'ArrowUp') { pitch = THREE.MathUtils.clamp(pitch - step * 0.55, -0.55, 0.55); e.preventDefault() }
-      else if (e.key === 'ArrowDown') { pitch = THREE.MathUtils.clamp(pitch + step * 0.55, -0.55, 0.55); e.preventDefault() }
+      else if (e.key === 'ArrowUp') { pitch = THREE.MathUtils.clamp(pitch - step * 0.55, 0.1, 0.42); e.preventDefault() }
+      else if (e.key === 'ArrowDown') { pitch = THREE.MathUtils.clamp(pitch + step * 0.55, 0.1, 0.42); e.preventDefault() }
     }
     wrap.addEventListener('pointerdown', onDown)
     wrap.addEventListener('pointermove', onMove)
@@ -325,8 +334,8 @@ export default function TechPlanet({ mode }) {
         const decay = Math.exp(-2.4 * dt)
         velY *= decay
         velP *= decay
-        pitch += (0.12 - pitch) * (1 - Math.exp(-0.5 * dt))
-        pitch = THREE.MathUtils.clamp(pitch, -0.55, 0.55)
+        pitch += (REST_PITCH - pitch) * (1 - Math.exp(-0.5 * dt))
+        pitch = THREE.MathUtils.clamp(pitch, 0.1, 0.42)
       }
 
       world.rotation.y = yaw
@@ -360,7 +369,7 @@ export default function TechPlanet({ mode }) {
       center.project(camera)
       const cx = (center.x * 0.5 + 0.5) * W
       const cy = (-center.y * 0.5 + 0.5) * H
-      const boxScale = THREE.MathUtils.clamp(Math.min(W / 480, H / 300), 0.75, 1)
+      const boxScale = THREE.MathUtils.clamp(Math.min(W / 760, H / 340), 0.72, 1)
 
       let c = 0
       RINGS.forEach((ring, ri) => {
@@ -446,7 +455,7 @@ export default function TechPlanet({ mode }) {
             style={{ '--c': item.color }}
             aria-hidden="true"
           >
-            {item.name}
+            <b>{item.badge}</b>{item.name}
           </span>
         )
       }))}

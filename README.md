@@ -21,14 +21,14 @@ Deploy on Vercel: import the repo, framework preset **Vite**, build command `npm
 | `src/App.jsx` | Wires everything: ⌘K shortcut, shared state (hero mode, open project, palette), the `.fold` first screen. |
 | `src/hooks.js` | `useActiveSection` (which section is on screen), `useCursorGlow` (card highlight), `scrollToId`. |
 | `src/components/Nav.jsx` | Pinned header, ⌘K search pill, scroll-progress line. |
-| `src/components/Hero.jsx` | Tech planet + headline + focus toggle, and the portrait card. |
-| `src/components/Portrait.jsx` | Usama's photo (`public/usama.webp`) with spinning rim, tilt on hover and name tag. |
+| `src/components/Hero.jsx` | "Orbit stage" hero: tech planet centre stage, headline + focus toggle centred under it; stat cards sit in the bottom corners (`.fold .stats`). |
+| `src/components/Portrait.jsx` | Not used any more (the photo was removed from the hero). Safe to delete. |
 | `src/components/CodeIntro.jsx` | VS Code window that types the three files in a loop. |
 | `src/components/Stats.jsx` | Compact count-up stats. |
 | `src/components/SectionHead.jsx` | File-tab section headers that type their name. |
 | `src/components/About.jsx` | about.md section: the looping CodeIntro editor with its live preview pane. |
 | `src/components/CodePreview.jsx` | Preview pane beside the code: profile card / project cards / rendered README, built in step with the typing. |
-| `src/components/TechPlanet.jsx` | Three.js morphing planet (noise shader + atmosphere), three tilted orbits with moons; tech-stack labels projected from 3D onto the orbits. |
+| `src/components/TechPlanet.jsx` | Three.js morphing planet (noise shader + atmosphere) with three wide, flat orbits spanning the hero; tech-stack labels (with badges) ride the orbits. Drag or arrow keys to spin. |
 | `src/components/Projects.jsx` | Case-study cards (stack on scroll) with screenshots from `public/projects/`, plus client-work grid from `public/clients/`. |
 | `src/components/Career.jsx` | Loss curve + git diff, git branch graph, education cards. |
 | `src/components/Skills.jsx` | Three-row skills marquee (pauses on hover). |

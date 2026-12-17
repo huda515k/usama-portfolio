@@ -817,3 +817,74 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 16px); }
   .vsc-split { grid-template-columns: minmax(0, 1fr); height: auto; }
   .pv { border-left: 0; border-top: 1px solid var(--line); min-height: 330px; }
 }
+
+/* =====================================================================
+   Hero · Orbit stage (no photo)
+   Planet centre stage on top, headline centred under it, the two stat
+   cards pinned to the bottom corners of the first screen.
+   ===================================================================== */
+.fold { position: relative; }
+.hero.hero-stage {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 0;
+  padding: clamp(4px, 1svh, 12px) 0 clamp(6px, 1.2svh, 14px);
+}
+.stage-planet {
+  position: relative;
+  flex: 1 1 auto; min-height: 200px;
+  width: 100%;
+  margin-bottom: clamp(2px, 1svh, 12px);
+}
+.stage-planet .planet { overflow: visible; }
+.stage-copy {
+  flex: none; width: 100%;
+  display: flex; flex-direction: column; align-items: center;
+  text-align: center;
+  container-type: inline-size;
+}
+.stage-copy .hero-title, .stage-copy .hero-serif { font-size: clamp(32px, min(6.2cqi, 7.4svh), 76px); }
+.stage-copy .hero-line { margin-left: auto; margin-right: auto; max-width: 560px; }
+.stage-copy .hero-actions { justify-content: center; }
+
+/* label badges, like the board ("py", "lc", "aws"...) */
+.planet-chip { gap: 7px; padding-left: 5px; }
+.planet-chip b {
+  display: grid; place-items: center; min-width: 24px; height: 19px; padding: 0 6px;
+  border-radius: 999px; font: 600 10px var(--mono); color: var(--bg);
+  background: var(--c);
+}
+.planet-chip.is-quiet b { opacity: .55; }
+
+/* wide screens: stat cards in the bottom corners, level with the buttons */
+@media (min-width: 961px) {
+  .fold .stats {
+    position: absolute; left: 0; right: 0; bottom: clamp(8px, 1.6svh, 18px);
+    display: flex; justify-content: space-between; gap: 12px;
+    pointer-events: none;
+  }
+  .fold .stat { width: min(300px, 25%); pointer-events: auto; }
+}
+
+@media (max-width: 960px) {
+  .stage-planet { flex: none; height: min(82vw, 380px); margin-bottom: 8px; }
+  .stage-planet .planet { overflow: hidden; }
+  .stage-copy .hero-title, .stage-copy .hero-serif { font-size: clamp(32px, 10.6cqi, 64px); }
+}
+
+/* his name above the headline (Orbit stage hero) */
+.hero-name {
+  margin: 0;
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.hero-name strong {
+  font-size: clamp(20px, 3.4svh, 28px); font-weight: 700; letter-spacing: -.02em;
+  color: var(--text); text-shadow: 0 1px 14px var(--bg);
+}
+.hero-name strong span { color: var(--lav); font-weight: 500; }
+.hero-name-sep { width: 1px; height: 18px; background: rgba(255, 255, 255, .22); }
+.hero-name .hero-eyebrow { display: inline; }
+@media (max-width: 760px) {
+  .hero-name { flex-direction: column; gap: 6px; }
+  .hero-name-sep { display: none; }
+}
